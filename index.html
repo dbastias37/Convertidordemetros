@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Convertidor de Medidas Absurdas de USA 🇺🇸</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: linear-gradient(45deg, #ff0000, #ffffff, #0000ff);
+            background-size: 300% 300%;
+            animation: patrioticWave 4s ease-in-out infinite;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        @keyframes patrioticWave {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.3);
+            border: 5px solid #FFD700;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .title {
+            font-size: 2.5em;
+            color: #B22222;
+            text-shadow: 3px 3px 0px #FFD700;
+            margin-bottom: 10px;
+            transform: rotate(-2deg);
+        }
+
+        .subtitle {
+            font-size: 1.2em;
+            color: #191970;
+            font-style: italic;
+            margin-bottom: 20px;
+        }
+
+        .flag-banner {
+            font-size: 3em;
+            animation: wave 2s ease-in-out infinite;
+        }
+
+        @keyframes wave {
+            0%, 100% { transform: rotate(0deg); }
+            25% { transform: rotate(5deg); }
+            75% { transform: rotate(-5deg); }
+        }
+
+        .converter-section {
+            background: #F5F5DC;
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 20px;
+            border: 3px dashed #DC143C;
+        }
+
+        .input-group {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .input-container {
+            flex: 1;
+            min-width: 200px;
+        }
+
+        label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 8px;
+            color: #8B0000;
+            font-size: 1.1em;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 12px;
+            border: 3px solid #4169E1;
+            border-radius: 10px;
+            font-size: 16px;
+            font-family: inherit;
+            background: #FFF8DC;
+        }
+
+        input:focus, select:focus {
+            outline: none;
+            border-color: #FF6347;
+            box-shadow: 0 0 10px rgba(255, 99, 71, 0.5);
+        }
+
+        .convert-btn {
+            background: linear-gradient(45deg, #FF0000, #FFFFFF, #0000FF);
+            color: white;
+            font-weight: bold;
+            font-size: 1.3em;
+            padding: 15px 30px;
+            border: none;
+            border-radius: 15px;
+            cursor: pointer;
+            width: 100%;
+            margin: 20px 0;
+            transition: all 0.3s;
+            text-shadow: 2px 2px 0px #000;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+
+        .convert-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.4);
+        }
+
+        .result {
+            background: #FFE4E1;
+            border-radius: 15px;
+            padding: 25px;
+            margin-top: 20px;
+            border: 3px solid #FF1493;
+            text-align: center;
+            min-height: 100px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .result-text {
+            font-size: 1.4em;
+            font-weight: bold;
+            color: #8B0000;
+            line-height: 1.4;
+        }
+
+        .eagle {
+            display: inline-block;
+            animation: fly 3s ease-in-out infinite;
+        }
+
+        @keyframes fly {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 30px;
+            color: #696969;
+            font-style: italic;
+        }
+
+        @media (max-width: 600px) {
+            .title {
+                font-size: 2em;
+            }
+            .input-group {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1 class="title">🍔 CONVERTIDOR DE MEDIDAS ABSURDAS USA 🦅</h1>
+            <p class="subtitle">¡Porque usar metros es para europeos! 🇺🇸</p>
+            <div class="flag-banner">🇺🇸🦅🍟🏈🔫</div>
+        </div>
+
+        <div class="converter-section">
+            <div class="input-group">
+                <div class="input-container">
+                    <label for="measurement">Introduce tu medida:</label>
+                    <input type="number" id="measurement" placeholder="ej: 20" step="0.01">
+                </div>
+                <div class="input-container">
+                    <label for="inputUnit">Unidad de entrada:</label>
+                    <select id="inputUnit">
+                        <option value="cm">Centímetros</option>
+                        <option value="m">Metros</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="input-container">
+                <label for="outputUnit">Convertir a medida AMERICANA 🇺🇸:</label>
+                <select id="outputUnit">
+                    <option value="">-- Elige tu LIBERTAD --</option>
+                    <option value="hamburgers">🍔 Hamburguesas Big Mac</option>
+                    <option value="eagles">🦅 Águilas Calvas Americanas</option>
+                    <option value="footballFields">🏈 Campos de Fútbol Americano</option>
+                    <option value="statueLiberty">🗽 Estatuas de la Libertad</option>
+                    <option value="guns">🔫 Pistolas Colt .45</option>
+                    <option value="pickups">🚛 Pickups Ford F-150</option>
+                    <option value="donuts">🍩 Donuts de Krispy Kreme</option>
+                    <option value="dollars">💵 Billetes de 1 dólar</option>
+                    <option value="iphones">📱 iPhones</option>
+                    <option value="starbucks">☕ Venti Frappuccinos</option>
+                    <option value="hotdogs">🌭 Hot Dogs</option>
+                    <option value="bananas">🍌 Bananas (para escala)</option>
+                    <option value="walmart">🏪 Tiendas Walmart</option>
+                    <option value="mcdonalds">🍟 Restaurantes McDonald's</option>
+                    <option value="trump">🍊 Trumps (altura promedio)</option>
+                    <option value="cowboys">🤠 Sombreros de Cowboy</option>
+                    <option value="barbecue">🍖 Parrillas de BBQ</option>
+                    <option value="baseball">⚾ Bates de Béisbol</option>
+                    <option value="chevrolet">🚗 Chevrolets Camaro</option>
+                    <option value="guitar">🎸 Guitarras Fender</option>
+                    <option value="boots">🥾 Botas de Cowboy</option>
+                    <option value="flagpoles">🇺🇸 Astas de Bandera</option>
+                    <option value="submarines">🚢 Submarinos Nucleares</option>
+                    <option value="aircraft">✈️ Portaviones USS Nimitz</option>
+                    <option value="rockets">🚀 Cohetes Space Shuttle</option>
+                    <option value="basketball">🏀 Canchas de Basketball</option>
+                    <option value="casino">🎰 Casinos de Las Vegas</option>
+                    <option value="beer">🍺 Latas de Budweiser</option>
+                    <option value="pizza">🍕 Pizzas Extra Large</option>
+                    <option value="surfboard">🏄 Tablas de Surf</option>
+                    <option value="skateboard">🛹 Skateboards</option>
+                    <option value="hollywood">🎬 Letreros de Hollywood</option>
+                    <option value="pentagon">🏢 Pentágonos</option>
+                    <option value="nascar">🏁 Pistas de NASCAR</option>
+                    <option value="goldmedal">🥇 Medallas de Oro Olímpicas</option>
+                    <option value="dollartree">🌳 Tiendas Dollar Tree</option>
+                    <option value="taco">🌮 Tacos de Taco Bell</option>
+                    <option value="freedom">🗽 Unidades de LIBERTAD</option>
+                    <option value="cheese">🧀 Bloques de Queso Cheddar</option>
+                    <option value="corndog">🌽 Corn Dogs</option>
+                    <option value="ranch">🥗 Botellas de Salsa Ranch</option>
+                    <option value="monster">👹 Latas de Monster Energy</option>
+                    <option value="redbull">🐂 Latas de Red Bull</option>
+                    <option value="xbox">🎮 Consolas Xbox</option>
+                    <option value="tesla">⚡ Tesla Model S</option>
+                    <option value="walmart_parking">🅿️ Estacionamientos de Walmart</option>
+                    <option value="dennys">🥞 Restaurantes Denny's</option>
+                    <option value="crackle">🍪 Barras de Cracker Jack</option>
+                    <option value="poptart">🧇 Pop Tarts</option>
+                    <option value="twinkies">🧁 Twinkies</option>
+                    <option value="mountain_dew">🥤 Botellas de Mountain Dew</option>
+                    <option value="ar15">🔫 Rifles AR-15</option>
+                    <option value="harley">🏍️ Harley Davidson</option>
+                    <option value="apple_pie">🥧 Pasteles de Manzana</option>
+                    <option value="constitution">📜 Constituciones</option>
+                    <option value="bald_eagle_wingspan">🦅 Envergadura de Águila Calva</option>
+                    <option value="school_bus">🚌 Autobuses Escolares</option>
+                    <option value="grand_canyon">🏔️ Grand Canyons</option>
+                    <option value="mount_rushmore">⛰️ Mount Rushmores</option>
+                    <option value="yellow_taxi">🚕 Taxis Amarillos de NYC</option>
+                    <option value="bagel">🥯 Bagels de Nueva York</option>
+                    <option value="peanut_butter">🥜 Frascos de Mantequilla de Maní</option>
+                    <option value="maple_syrup">🍯 Botellas de Maple Syrup</option>
+                    <option value="nasa">🚀 Edificios de la NASA</option>
+                    <option value="disney">🏰 Castillos de Disney</option>
+                    <option value="empire_state">🏢 Empire State Buildings</option>
+                </select>
+            </div>
+
+            <button class="convert-btn" onclick="convertMeasurement()">
+                🇺🇸 ¡CONVERTIR CON LIBERTAD! 🇺🇸
+            </button>
+
+            <div class="result" id="result">
+                <p class="result-text">
+                    <span class="eagle">🦅</span> Selecciona tus medidas para liberar la conversión <span class="eagle">🦅</span>
+                </p>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p>* Conversiones 100% científicamente incorrectas pero patrióticamente correctas</p>
+            <p>🇺🇸 "Si no usas estas medidas, los terroristas ganan" 🇺🇸</p>
+        </div>
+    </div>
+
+    <script>
+        // Definir las conversiones (longitud en centímetros de cada unidad absurda)
+        const conversions = {
+            hamburgers: 11, // Big Mac height
+            eagles: 75, // Average bald eagle length
+            footballFields: 10973, // Football field length
+            statueLiberty: 4633, // Statue of Liberty height
+            guns: 22, // Colt .45 length
+            pickups: 587, // Ford F-150 length
+            donuts: 9, // Krispy Kreme donut diameter
+            dollars: 15.6, // Dollar bill length
+            iphones: 14.7, // iPhone length
+            starbucks: 20, // Venti cup height
+            hotdogs: 15, // Hot dog length
+            bananas: 18, // Average banana length
+            walmart: 18000, // Average Walmart store width
+            mcdonalds: 1200, // McDonald's restaurant width
+            trump: 190, // Trump's height
+            cowboys: 35, // Cowboy hat width
+            barbecue: 150, // BBQ grill length
+            baseball: 106, // Baseball bat length
+            chevrolet: 495, // Camaro length
+            guitar: 101, // Fender guitar length
+            boots: 30, // Cowboy boot length
+            flagpoles: 600, // Standard flagpole height
+            submarines: 11000, // Nuclear submarine length
+            aircraft: 33300, // USS Nimitz length
+            rockets: 5600, // Space Shuttle length
+            basketball: 2800, // Basketball court length
+            casino: 50000, // Vegas casino length
+            beer: 12.3, // Budweiser can height
+            pizza: 40, // Extra large pizza diameter
+            surfboard: 275, // Surfboard length
+            skateboard: 78, // Skateboard length
+            hollywood: 1370, // Hollywood sign length
+            pentagon: 43500, // Pentagon width
+            nascar: 241000, // NASCAR track circumference
+            goldmedal: 6, // Olympic gold medal diameter
+            dollartree: 900, // Dollar Tree store width
+            taco: 10, // Taco length
+            freedom: 100, // Pure freedom unit
+            cheese: 20, // Cheese block length
+            corndog: 20, // Corn dog length
+            ranch: 23, // Ranch bottle height
+            monster: 16.5, // Monster can height
+            redbull: 16.8, // Red Bull can height
+            xbox: 30, // Xbox console length
+            tesla: 500, // Tesla Model S length
+            walmart_parking: 20000, // Walmart parking lot width
+            dennys: 1500, // Denny's restaurant width
+            crackle: 23, // Cracker Jack box height
+            poptart: 11, // Pop Tart length
+            twinkies: 10, // Twinkie length
+            mountain_dew: 20, // Mountain Dew bottle height
+            ar15: 100, // AR-15 rifle length
+            harley: 240, // Harley Davidson length
+            apple_pie: 23, // Apple pie diameter
+            constitution: 74, // Constitution parchment length
+            bald_eagle_wingspan: 230, // Bald eagle wingspan
+            school_bus: 1200, // School bus length
+            grand_canyon: 44600000, // Grand Canyon length
+            mount_rushmore: 1800, // Mount Rushmore width
+            yellow_taxi: 480, // NYC taxi length
+            bagel: 10, // NYC bagel diameter
+            peanut_butter: 17, // Peanut butter jar height
+            maple_syrup: 25, // Maple syrup bottle height
+            nasa: 15000, // NASA building length
+            disney: 5000, // Disney castle width
+            empire_state: 38100 // Empire State Building height
+        };
+
+        const unitNames = {
+            hamburgers: "hamburguesas Big Mac",
+            eagles: "águilas calvas americanas",
+            footballFields: "campos de fútbol americano",
+            statueLiberty: "Estatuas de la Libertad",
+            guns: "pistolas Colt .45",
+            pickups: "pickups Ford F-150",
+            donuts: "donuts de Krispy Kreme",
+            dollars: "billetes de dólar",
+            iphones: "iPhones",
+            starbucks: "Venti Frappuccinos",
+            hotdogs: "hot dogs",
+            bananas: "bananas (para escala)",
+            walmart: "tiendas Walmart",
+            mcdonalds: "restaurantes McDonald's",
+            trump: "Trumps de altura",
+            cowboys: "sombreros de cowboy",
+            barbecue: "parrillas de BBQ",
+            baseball: "bates de béisbol",
+            chevrolet: "Chevrolets Camaro",
+            guitar: "guitarras Fender",
+            boots: "botas de cowboy",
+            flagpoles: "astas de bandera americana",
+            submarines: "submarinos nucleares",
+            aircraft: "portaviones USS Nimitz",
+            rockets: "cohetes Space Shuttle",
+            basketball: "canchas de basketball",
+            casino: "casinos de Las Vegas",
+            beer: "latas de Budweiser",
+            pizza: "pizzas extra large",
+            surfboard: "tablas de surf",
+            skateboard: "skateboards",
+            hollywood: "letreros de Hollywood",
+            pentagon: "Pentágonos",
+            nascar: "pistas de NASCAR",
+            goldmedal: "medallas de oro olímpicas",
+            dollartree: "tiendas Dollar Tree",
+            taco: "tacos de Taco Bell",
+            freedom: "unidades de LIBERTAD PURA",
+            cheese: "bloques de queso cheddar",
+            corndog: "corn dogs",
+            ranch: "botellas de salsa ranch",
+            monster: "latas de Monster Energy",
+            redbull: "latas de Red Bull",
+            xbox: "consolas Xbox",
+            tesla: "Tesla Model S",
+            walmart_parking: "estacionamientos de Walmart",
+            dennys: "restaurantes Denny's",
+            crackle: "cajas de Cracker Jack",
+            poptart: "Pop Tarts",
+            twinkies: "Twinkies",
+            mountain_dew: "botellas de Mountain Dew",
+            ar15: "rifles AR-15",
+            harley: "motocicletas Harley Davidson",
+            apple_pie: "pasteles de manzana",
+            constitution: "Constituciones de EE.UU.",
+            bald_eagle_wingspan: "envergaduras de águila calva",
+            school_bus: "autobuses escolares",
+            grand_canyon: "Grand Canyons",
+            mount_rushmore: "Mount Rushmores",
+            yellow_taxi: "taxis amarillos de NYC",
+            bagel: "bagels de Nueva York",
+            peanut_butter: "frascos de mantequilla de maní",
+            maple_syrup: "botellas de maple syrup",
+            nasa: "edificios de la NASA",
+            disney: "castillos de Disney",
+            empire_state: "Empire State Buildings"
+        };
+
+        function convertMeasurement() {
+            const measurement = parseFloat(document.getElementById('measurement').value);
+            const inputUnit = document.getElementById('inputUnit').value;
+            const outputUnit = document.getElementById('outputUnit').value;
+            const resultDiv = document.getElementById('result');
+
+            if (!measurement || !outputUnit) {
+                resultDiv.innerHTML = '<p class="result-text">🦅 ¡Introduce todos los valores, patriota! 🦅</p>';
+                return;
+            }
+
+            // Convert input to centimeters
+            let centimeters;
+            if (inputUnit === 'cm') {
+                centimeters = measurement;
+            } else if (inputUnit === 'm') {
+                centimeters = measurement * 100;
+            }
+
+            // Convert to the absurd unit
+            const unitSize = conversions[outputUnit];
+            const result = (centimeters / unitSize).toFixed(2);
+            const unitName = unitNames[outputUnit];
+
+            // Generar mensajes patrióticos aleatorios
+            const patrioticMessages = [
+                "¡LIBERTAD CALCULADA!",
+                "¡AMÉRICA, F*CK YEAH!",
+                "¡MATEMÁTICAS IMPERIALES!",
+                "¡CONVERSIÓN PATRIÓTICA!",
+                "¡EAGLES SCREECHING!",
+                "¡FREEDOM INTENSIFIES!",
+                "¡MADE IN USA!",
+                "¡BLESS THIS CONVERSION!"
+            ];
+
+            const randomMessage = patrioticMessages[Math.floor(Math.random() * patrioticMessages.length)];
+
+            resultDiv.innerHTML = `
+                <div class="result-text">
+                    🇺🇸 ${randomMessage} 🇺🇸<br>
+                    <strong>${measurement} ${inputUnit === 'cm' ? 'centímetros' : 'metros'}</strong><br>
+                    = <br>
+                    <strong style="font-size: 1.2em; color: #FF0000;">${result} ${unitName}</strong><br>
+                    <span class="eagle">🦅</span> <em>God Bless America!</em> <span class="eagle">🦅</span>
+                </div>
+            `;
+        }
+
+        // Easter egg: convertir automáticamente cuando se presiona Enter
+        document.getElementById('measurement').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                convertMeasurement();
+            }
+        });
+    </script>
+</body>
+</html>
